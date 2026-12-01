@@ -25,7 +25,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "colorist==1.8.15",
+    "colorist==1.8.16",
 ]
 
 [project.urls]
