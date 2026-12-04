@@ -28,15 +28,6 @@ Assuming that [Python](https://www.python.org/) is already installed, execute th
     uv add timer-for-python
     ```
 
-=== "brew"
-
-    Homebrew is available for macOS and Linux.
-
-    ```shell title=""
-    brew tap jakob-bagterp/timer-for-python
-    brew install timer-for-python
-    ```
-
 Find more details in the [installation guide](installation.md).
 
 ## 2. First Script
