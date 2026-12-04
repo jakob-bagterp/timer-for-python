@@ -5,6 +5,7 @@ tags:
     - Tutorial
     - Installation
     - PyPI
+    - uv
 ---
 
 # Get Started in 2 Easy Steps 🚀
@@ -13,11 +14,21 @@ Ready to try the easy way to measure the time and performance of your Python cod
 ## 1. Install Timer for Python Package
 Assuming that [Python](https://www.python.org/) is already installed, execute this command in the terminal to install the Timer package:
 
-```shell title=""
-pip install timer-for-python
-```
+=== "pip"
 
-Find more details and options in the [installation guide](installation.md).
+    ```shell title=""
+    pip install timer-for-python
+    ```
+
+=== "uv"
+
+    Requires a uv project. If you don't have one yet, create it with `uv init` first.
+
+    ```shell title=""
+    uv add timer-for-python
+    ```
+
+Find more details in the [installation guide](installation.md).
 
 ## 2. First Script
 You're now ready to go:
