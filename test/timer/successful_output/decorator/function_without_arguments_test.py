@@ -1,10 +1,10 @@
 import re
-import time
 from collections.abc import Callable
 
 import pytest
 from _constant.interval import ONE_MILLISECOND_AS_SECOND
 from _helper import operating_system, python_version
+from _helper.sleep import sleep_at_least
 from _helper.terminal_output import successful_output_regex
 from _helper.timer import ensure_all_timer_threads_are_stopped
 
@@ -16,22 +16,22 @@ CUSTOM_DECIMALS = 5
 
 @function_timer()
 def function_to_be_timed() -> None:
-    time.sleep(ONE_MILLISECOND_AS_SECOND)
+    sleep_at_least(ONE_MILLISECOND_AS_SECOND)
 
 
 @function_timer(thread=CUSTOM_THREAD)
 def function_to_be_timed_with_custom_thread() -> None:
-    time.sleep(ONE_MILLISECOND_AS_SECOND)
+    sleep_at_least(ONE_MILLISECOND_AS_SECOND)
 
 
 @function_timer(decimals=CUSTOM_DECIMALS)
 def function_to_be_timed_with_custom_decimals() -> None:
-    time.sleep(ONE_MILLISECOND_AS_SECOND)
+    sleep_at_least(ONE_MILLISECOND_AS_SECOND)
 
 
 @function_timer(thread=CUSTOM_THREAD, decimals=CUSTOM_DECIMALS)
 def function_to_be_timed_with_custom_thread_and_decimals() -> None:
-    time.sleep(ONE_MILLISECOND_AS_SECOND)
+    sleep_at_least(ONE_MILLISECOND_AS_SECOND)
 
 
 @pytest.mark.parametrize(
