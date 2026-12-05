@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import pytest
 from _constant.time_unit import TimeUnit
-from _helper import operating_system, python_version
+from _helper import operating_system
 from _helper.sleep import sleep_at_least
 from _helper.terminal_output import successful_output_regex
 from _helper.timer import ensure_all_timer_threads_are_stopped
@@ -49,10 +49,6 @@ SKIP_FLAKY_MICROSECONDS_TEST_ON_WINDOWS = pytest.mark.skipif(
         pytest.param(MICROSECONDS_TEST_SET_WITH_THREAD, marks=SKIP_FLAKY_MICROSECONDS_TEST_ON_WINDOWS),
         pytest.param(MICROSECONDS_TEST_SET_WITHOUT_THREAD, marks=SKIP_FLAKY_MICROSECONDS_TEST_ON_WINDOWS),
     ],
-)
-@pytest.mark.skipif(
-    operating_system.is_windows() and python_version.is_3_10(),
-    reason="Skipping test for Python 3.10 on Windows since the sleep timer is flaky and inaccurate.",
 )
 @pytest.mark.skipif(
     operating_system.is_macos(),
