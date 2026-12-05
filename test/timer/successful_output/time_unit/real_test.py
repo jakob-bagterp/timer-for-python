@@ -1,10 +1,10 @@
 import re
-import time
 from dataclasses import dataclass
 
 import pytest
 from _constant.time_unit import TimeUnit
 from _helper import operating_system, python_version
+from _helper.sleep import sleep_at_least
 from _helper.terminal_output import successful_output_regex
 from _helper.timer import ensure_all_timer_threads_are_stopped
 
@@ -61,7 +61,7 @@ SKIP_FLAKY_MICROSECONDS_TEST_ON_WINDOWS = pytest.mark.skipif(
 def test_timer_time_unit_output(test_set: TimeUnitTestSet, capfd: object) -> None:
     ensure_all_timer_threads_are_stopped()
     with Timer():
-        time.sleep(test_set.wait_seconds)
+        sleep_at_least(test_set.wait_seconds)
 
     terminal_output, _ = capfd.readouterr()
     expected_output_regex = successful_output_regex(time_unit=test_set.expected_time_unit)

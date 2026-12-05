@@ -1,8 +1,7 @@
-import time
-
 from _constant.interval import ONE_MILLISECOND_AS_SECOND
 from _constant.terminal import LINESEP
 from _helper.random import random_thread_name, random_thread_name_but_not
+from _helper.sleep import sleep_at_least
 from _helper.timer import ensure_all_timer_threads_are_stopped
 from colorist import Color
 
@@ -11,7 +10,7 @@ def test_timer_stop_unknown_thread_soft_error_with_default_and_custom_thread(cap
     custom_thread = random_thread_name()
     timer = ensure_all_timer_threads_are_stopped()
     timer.start()
-    time.sleep(ONE_MILLISECOND_AS_SECOND)
+    sleep_at_least(ONE_MILLISECOND_AS_SECOND)
     timer.stop(thread=custom_thread)
     terminal_output, _ = capfd.readouterr()
     assert (
@@ -26,7 +25,7 @@ def test_timer_stop_unknown_thread_soft_error_with_multiple_custom_threads(capfd
     custom_thread_2 = random_thread_name_but_not(custom_thread_1)
     timer = ensure_all_timer_threads_are_stopped()
     timer.start(thread=custom_thread_1)
-    time.sleep(ONE_MILLISECOND_AS_SECOND)
+    sleep_at_least(ONE_MILLISECOND_AS_SECOND)
     timer.stop(thread=custom_thread_2)
     terminal_output, _ = capfd.readouterr()
     assert (
