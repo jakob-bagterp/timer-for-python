@@ -216,11 +216,11 @@ wheels = [
 
 [[package]]
 name = "colorist"
-version = "1.8.16"
+version = "1.9.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ac/12/5590c2c784deef6ba21d86ba67a13e8a941d171d38c797abcb6bc78e9b45/colorist-1.8.16.tar.gz", hash = "sha256:1b3c66e5bab1742b2a4ae06be92db38270678297219332f6982aeedcf058f070", size = 20287, upload-time = "2026-11-17T19:39:41.064Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c5/4b/7e87e7820c04af959f1593823c93e8034b2fee5901a22d2e8afcdcdfe1e6/colorist-1.9.0.tar.gz", hash = "sha256:475a7ef29ca4fae32692d262d301d9c912f92bb2ba0be0c7e9a38608b77976d8", size = 20305, upload-time = "2026-12-05T10:58:27.947Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/9a/7180517b54bf36a602f970f5f1f10acb9af550121ec4865eefc901e7145f/colorist-1.8.16-py3-none-any.whl", hash = "sha256:8c6a6b1438ba8707e5ece4c03734a88e9c29f603fcd048efeccac18e01f13e31", size = 46539, upload-time = "2026-11-17T19:39:39.848Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/a0/5f74190b4aecbeae23b793ce24e82cdcae345c024bbdc9500c8125ad6315/colorist-1.9.0-py3-none-any.whl", hash = "sha256:d80c24b73c16cb34c95ce3d6691bf80e36164a4d51692ec3469ab8380aea7ade", size = 46517, upload-time = "2026-12-05T10:58:26.573Z" },
 ]
 
 [[package]]
@@ -1322,7 +1322,7 @@ docs = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "colorist", specifier = "==1.8.16" }]
+requires-dist = [{ name = "colorist", specifier = "==1.9.0" }]
 
 [package.metadata.requires-dev]
 dev = [
