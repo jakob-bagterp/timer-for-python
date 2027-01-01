@@ -139,6 +139,9 @@ extra:
 extra_css:
   - assets/stylesheets/colors.css
 
+extra_javascript:
+  - assets/javascripts/search-analytics.js
+
 plugins:
   - search:
       lang: en
