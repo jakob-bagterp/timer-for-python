@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-git ls-files 'docs/*.md' | while read -r page; do
+git ls-files 'docs/*.md' ':!docs/README.md' | while read -r page; do
   sources=("$page")
 
   # The tag index is rendered from the front matter of all pages:
@@ -33,4 +33,8 @@ git ls-files 'docs/*.md' | while read -r page; do
 
   lastmod=$(TZ=UTC git log -1 --first-parent --date=format-local:%Y-%m-%d --format=%cd -- "${sources[@]}")
   perl -i -pe '$_ .= "lastmod: '"$lastmod"'\n" if $. == 1 && /^---$/' "$page"
+  if ! grep -q '^lastmod: ' "$page"; then
+    echo "No front matter in $page to add the last modified date to" >&2
+    exit 1
+  fi
 done
