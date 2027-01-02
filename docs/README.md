@@ -45,13 +45,3 @@ To preview the documentation hosted on a local machine, use the following comman
 ```bash
 uv run zensical serve
 ```
-
-### Troubleshooting
-If you're running a virtual environment with [`venv`](https://docs.python.org/3/library/venv.html) (e.g. created with the command `uv venv`), sometimes the dependencies break for unknown reasons.
-
-After activating the virtual environment with the `source .venv/bin/activate` command, try using the following commands instead:
-
-```bash
-uv run zensical build
-uv run zensical serve
-```
